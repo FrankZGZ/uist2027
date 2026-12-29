@@ -1,0 +1,577 @@
+slot,phase,stance_order,stance,block,condition,task_order,task,n_one_way,first_direction,movements_in_order,trial_index_in_block,rating_after
+S01,practice,1,Wall,,NONE,1,TA,2,pull,pull push,,no
+S01,practice,1,Wall,,NONE,2,Ring,2,pull,pull push,,no
+S01,formal,1,Wall,1,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S01,formal,1,Wall,1,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S01,formal,1,Wall,2,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S01,formal,1,Wall,2,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S01,formal,1,Wall,3,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S01,formal,1,Wall,3,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S01,practice,2,Free,,NONE,1,Ring,2,pull,pull push,,no
+S01,practice,2,Free,,NONE,2,TA,2,pull,pull push,,no
+S01,formal,2,Free,4,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S01,formal,2,Free,4,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S01,formal,2,Free,5,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S01,formal,2,Free,5,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S01,formal,2,Free,6,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S01,formal,2,Free,6,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S02,practice,1,Wall,,NONE,1,Ring,2,push,push pull,,no
+S02,practice,1,Wall,,NONE,2,TA,2,push,push pull,,no
+S02,formal,1,Wall,1,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S02,formal,1,Wall,1,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S02,formal,1,Wall,2,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S02,formal,1,Wall,2,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S02,formal,1,Wall,3,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S02,formal,1,Wall,3,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S02,practice,2,Free,,NONE,1,TA,2,push,push pull,,no
+S02,practice,2,Free,,NONE,2,Ring,2,push,push pull,,no
+S02,formal,2,Free,4,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S02,formal,2,Free,4,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S02,formal,2,Free,5,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S02,formal,2,Free,5,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S02,formal,2,Free,6,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S02,formal,2,Free,6,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S03,practice,1,Free,,NONE,1,Ring,2,pull,pull push,,no
+S03,practice,1,Free,,NONE,2,TA,2,pull,pull push,,no
+S03,formal,1,Free,1,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S03,formal,1,Free,1,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S03,formal,1,Free,2,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S03,formal,1,Free,2,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S03,formal,1,Free,3,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S03,formal,1,Free,3,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S03,practice,2,Wall,,NONE,1,TA,2,pull,pull push,,no
+S03,practice,2,Wall,,NONE,2,Ring,2,pull,pull push,,no
+S03,formal,2,Wall,4,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S03,formal,2,Wall,4,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S03,formal,2,Wall,5,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S03,formal,2,Wall,5,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S03,formal,2,Wall,6,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S03,formal,2,Wall,6,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S04,practice,1,Wall,,NONE,1,Ring,2,push,push pull,,no
+S04,practice,1,Wall,,NONE,2,TA,2,push,push pull,,no
+S04,formal,1,Wall,1,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S04,formal,1,Wall,1,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S04,formal,1,Wall,2,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S04,formal,1,Wall,2,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S04,formal,1,Wall,3,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S04,formal,1,Wall,3,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S04,practice,2,Free,,NONE,1,TA,2,push,push pull,,no
+S04,practice,2,Free,,NONE,2,Ring,2,push,push pull,,no
+S04,formal,2,Free,4,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S04,formal,2,Free,4,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S04,formal,2,Free,5,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S04,formal,2,Free,5,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S04,formal,2,Free,6,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S04,formal,2,Free,6,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S05,practice,1,Free,,NONE,1,TA,2,push,push pull,,no
+S05,practice,1,Free,,NONE,2,Ring,2,push,push pull,,no
+S05,formal,1,Free,1,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S05,formal,1,Free,1,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S05,formal,1,Free,2,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S05,formal,1,Free,2,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S05,formal,1,Free,3,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S05,formal,1,Free,3,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S05,practice,2,Wall,,NONE,1,Ring,2,push,push pull,,no
+S05,practice,2,Wall,,NONE,2,TA,2,push,push pull,,no
+S05,formal,2,Wall,4,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S05,formal,2,Wall,4,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S05,formal,2,Wall,5,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S05,formal,2,Wall,5,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S05,formal,2,Wall,6,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S05,formal,2,Wall,6,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S06,practice,1,Free,,NONE,1,TA,2,push,push pull,,no
+S06,practice,1,Free,,NONE,2,Ring,2,push,push pull,,no
+S06,formal,1,Free,1,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S06,formal,1,Free,1,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S06,formal,1,Free,2,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S06,formal,1,Free,2,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S06,formal,1,Free,3,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S06,formal,1,Free,3,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S06,practice,2,Wall,,NONE,1,Ring,2,push,push pull,,no
+S06,practice,2,Wall,,NONE,2,TA,2,push,push pull,,no
+S06,formal,2,Wall,4,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S06,formal,2,Wall,4,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S06,formal,2,Wall,5,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S06,formal,2,Wall,5,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S06,formal,2,Wall,6,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S06,formal,2,Wall,6,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S07,practice,1,Wall,,NONE,1,Ring,2,push,push pull,,no
+S07,practice,1,Wall,,NONE,2,TA,2,push,push pull,,no
+S07,formal,1,Wall,1,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S07,formal,1,Wall,1,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S07,formal,1,Wall,2,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S07,formal,1,Wall,2,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S07,formal,1,Wall,3,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S07,formal,1,Wall,3,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S07,practice,2,Free,,NONE,1,TA,2,push,push pull,,no
+S07,practice,2,Free,,NONE,2,Ring,2,push,push pull,,no
+S07,formal,2,Free,4,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S07,formal,2,Free,4,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S07,formal,2,Free,5,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S07,formal,2,Free,5,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S07,formal,2,Free,6,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S07,formal,2,Free,6,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S08,practice,1,Free,,NONE,1,Ring,2,pull,pull push,,no
+S08,practice,1,Free,,NONE,2,TA,2,pull,pull push,,no
+S08,formal,1,Free,1,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S08,formal,1,Free,1,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S08,formal,1,Free,2,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S08,formal,1,Free,2,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S08,formal,1,Free,3,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S08,formal,1,Free,3,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S08,practice,2,Wall,,NONE,1,TA,2,pull,pull push,,no
+S08,practice,2,Wall,,NONE,2,Ring,2,pull,pull push,,no
+S08,formal,2,Wall,4,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S08,formal,2,Wall,4,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S08,formal,2,Wall,5,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S08,formal,2,Wall,5,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S08,formal,2,Wall,6,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S08,formal,2,Wall,6,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S09,practice,1,Wall,,NONE,1,TA,2,pull,pull push,,no
+S09,practice,1,Wall,,NONE,2,Ring,2,pull,pull push,,no
+S09,formal,1,Wall,1,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S09,formal,1,Wall,1,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S09,formal,1,Wall,2,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S09,formal,1,Wall,2,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S09,formal,1,Wall,3,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S09,formal,1,Wall,3,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S09,practice,2,Free,,NONE,1,Ring,2,pull,pull push,,no
+S09,practice,2,Free,,NONE,2,TA,2,pull,pull push,,no
+S09,formal,2,Free,4,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S09,formal,2,Free,4,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S09,formal,2,Free,5,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S09,formal,2,Free,5,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S09,formal,2,Free,6,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S09,formal,2,Free,6,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S10,practice,1,Wall,,NONE,1,TA,2,pull,pull push,,no
+S10,practice,1,Wall,,NONE,2,Ring,2,pull,pull push,,no
+S10,formal,1,Wall,1,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S10,formal,1,Wall,1,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S10,formal,1,Wall,2,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S10,formal,1,Wall,2,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S10,formal,1,Wall,3,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S10,formal,1,Wall,3,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S10,practice,2,Free,,NONE,1,Ring,2,pull,pull push,,no
+S10,practice,2,Free,,NONE,2,TA,2,pull,pull push,,no
+S10,formal,2,Free,4,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S10,formal,2,Free,4,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S10,formal,2,Free,5,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S10,formal,2,Free,5,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S10,formal,2,Free,6,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S10,formal,2,Free,6,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S11,practice,1,Free,,NONE,1,TA,2,push,push pull,,no
+S11,practice,1,Free,,NONE,2,Ring,2,push,push pull,,no
+S11,formal,1,Free,1,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S11,formal,1,Free,1,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S11,formal,1,Free,2,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S11,formal,1,Free,2,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S11,formal,1,Free,3,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S11,formal,1,Free,3,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S11,practice,2,Wall,,NONE,1,Ring,2,push,push pull,,no
+S11,practice,2,Wall,,NONE,2,TA,2,push,push pull,,no
+S11,formal,2,Wall,4,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S11,formal,2,Wall,4,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S11,formal,2,Wall,5,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S11,formal,2,Wall,5,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S11,formal,2,Wall,6,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S11,formal,2,Wall,6,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S12,practice,1,Free,,NONE,1,Ring,2,pull,pull push,,no
+S12,practice,1,Free,,NONE,2,TA,2,pull,pull push,,no
+S12,formal,1,Free,1,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S12,formal,1,Free,1,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S12,formal,1,Free,2,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S12,formal,1,Free,2,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S12,formal,1,Free,3,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S12,formal,1,Free,3,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S12,practice,2,Wall,,NONE,1,TA,2,pull,pull push,,no
+S12,practice,2,Wall,,NONE,2,Ring,2,pull,pull push,,no
+S12,formal,2,Wall,4,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S12,formal,2,Wall,4,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S12,formal,2,Wall,5,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S12,formal,2,Wall,5,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S12,formal,2,Wall,6,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S12,formal,2,Wall,6,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S13,practice,1,Wall,,NONE,1,TA,2,push,push pull,,no
+S13,practice,1,Wall,,NONE,2,Ring,2,push,push pull,,no
+S13,formal,1,Wall,1,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S13,formal,1,Wall,1,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S13,formal,1,Wall,2,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S13,formal,1,Wall,2,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S13,formal,1,Wall,3,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S13,formal,1,Wall,3,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S13,practice,2,Free,,NONE,1,Ring,2,push,push pull,,no
+S13,practice,2,Free,,NONE,2,TA,2,push,push pull,,no
+S13,formal,2,Free,4,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S13,formal,2,Free,4,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S13,formal,2,Free,5,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S13,formal,2,Free,5,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S13,formal,2,Free,6,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S13,formal,2,Free,6,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S14,practice,1,Wall,,NONE,1,Ring,2,pull,pull push,,no
+S14,practice,1,Wall,,NONE,2,TA,2,pull,pull push,,no
+S14,formal,1,Wall,1,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S14,formal,1,Wall,1,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S14,formal,1,Wall,2,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S14,formal,1,Wall,2,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S14,formal,1,Wall,3,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S14,formal,1,Wall,3,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S14,practice,2,Free,,NONE,1,TA,2,pull,pull push,,no
+S14,practice,2,Free,,NONE,2,Ring,2,pull,pull push,,no
+S14,formal,2,Free,4,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S14,formal,2,Free,4,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S14,formal,2,Free,5,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S14,formal,2,Free,5,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S14,formal,2,Free,6,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S14,formal,2,Free,6,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S15,practice,1,Free,,NONE,1,TA,2,pull,pull push,,no
+S15,practice,1,Free,,NONE,2,Ring,2,pull,pull push,,no
+S15,formal,1,Free,1,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S15,formal,1,Free,1,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S15,formal,1,Free,2,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S15,formal,1,Free,2,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S15,formal,1,Free,3,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S15,formal,1,Free,3,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S15,practice,2,Wall,,NONE,1,Ring,2,pull,pull push,,no
+S15,practice,2,Wall,,NONE,2,TA,2,pull,pull push,,no
+S15,formal,2,Wall,4,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S15,formal,2,Wall,4,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S15,formal,2,Wall,5,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S15,formal,2,Wall,5,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S15,formal,2,Wall,6,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S15,formal,2,Wall,6,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S16,practice,1,Wall,,NONE,1,TA,2,push,push pull,,no
+S16,practice,1,Wall,,NONE,2,Ring,2,push,push pull,,no
+S16,formal,1,Wall,1,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S16,formal,1,Wall,1,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S16,formal,1,Wall,2,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S16,formal,1,Wall,2,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S16,formal,1,Wall,3,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S16,formal,1,Wall,3,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S16,practice,2,Free,,NONE,1,Ring,2,push,push pull,,no
+S16,practice,2,Free,,NONE,2,TA,2,push,push pull,,no
+S16,formal,2,Free,4,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S16,formal,2,Free,4,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S16,formal,2,Free,5,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S16,formal,2,Free,5,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S16,formal,2,Free,6,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S16,formal,2,Free,6,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S17,practice,1,Wall,,NONE,1,Ring,2,pull,pull push,,no
+S17,practice,1,Wall,,NONE,2,TA,2,pull,pull push,,no
+S17,formal,1,Wall,1,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S17,formal,1,Wall,1,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S17,formal,1,Wall,2,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S17,formal,1,Wall,2,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S17,formal,1,Wall,3,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S17,formal,1,Wall,3,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S17,practice,2,Free,,NONE,1,TA,2,pull,pull push,,no
+S17,practice,2,Free,,NONE,2,Ring,2,pull,pull push,,no
+S17,formal,2,Free,4,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S17,formal,2,Free,4,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S17,formal,2,Free,5,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S17,formal,2,Free,5,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S17,formal,2,Free,6,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S17,formal,2,Free,6,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S18,practice,1,Free,,NONE,1,Ring,2,push,push pull,,no
+S18,practice,1,Free,,NONE,2,TA,2,push,push pull,,no
+S18,formal,1,Free,1,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S18,formal,1,Free,1,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S18,formal,1,Free,2,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S18,formal,1,Free,2,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S18,formal,1,Free,3,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S18,formal,1,Free,3,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S18,practice,2,Wall,,NONE,1,TA,2,push,push pull,,no
+S18,practice,2,Wall,,NONE,2,Ring,2,push,push pull,,no
+S18,formal,2,Wall,4,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S18,formal,2,Wall,4,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S18,formal,2,Wall,5,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S18,formal,2,Wall,5,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S18,formal,2,Wall,6,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S18,formal,2,Wall,6,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S19,practice,1,Wall,,NONE,1,TA,2,push,push pull,,no
+S19,practice,1,Wall,,NONE,2,Ring,2,push,push pull,,no
+S19,formal,1,Wall,1,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S19,formal,1,Wall,1,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S19,formal,1,Wall,2,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S19,formal,1,Wall,2,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S19,formal,1,Wall,3,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S19,formal,1,Wall,3,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S19,practice,2,Free,,NONE,1,Ring,2,push,push pull,,no
+S19,practice,2,Free,,NONE,2,TA,2,push,push pull,,no
+S19,formal,2,Free,4,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S19,formal,2,Free,4,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S19,formal,2,Free,5,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S19,formal,2,Free,5,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S19,formal,2,Free,6,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S19,formal,2,Free,6,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S20,practice,1,Free,,NONE,1,Ring,2,push,push pull,,no
+S20,practice,1,Free,,NONE,2,TA,2,push,push pull,,no
+S20,formal,1,Free,1,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S20,formal,1,Free,1,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S20,formal,1,Free,2,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S20,formal,1,Free,2,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S20,formal,1,Free,3,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S20,formal,1,Free,3,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S20,practice,2,Wall,,NONE,1,TA,2,push,push pull,,no
+S20,practice,2,Wall,,NONE,2,Ring,2,push,push pull,,no
+S20,formal,2,Wall,4,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S20,formal,2,Wall,4,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S20,formal,2,Wall,5,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S20,formal,2,Wall,5,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S20,formal,2,Wall,6,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S20,formal,2,Wall,6,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S21,practice,1,Free,,NONE,1,TA,2,pull,pull push,,no
+S21,practice,1,Free,,NONE,2,Ring,2,pull,pull push,,no
+S21,formal,1,Free,1,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S21,formal,1,Free,1,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S21,formal,1,Free,2,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S21,formal,1,Free,2,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S21,formal,1,Free,3,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S21,formal,1,Free,3,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S21,practice,2,Wall,,NONE,1,Ring,2,pull,pull push,,no
+S21,practice,2,Wall,,NONE,2,TA,2,pull,pull push,,no
+S21,formal,2,Wall,4,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S21,formal,2,Wall,4,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S21,formal,2,Wall,5,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S21,formal,2,Wall,5,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S21,formal,2,Wall,6,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S21,formal,2,Wall,6,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S22,practice,1,Wall,,NONE,1,Ring,2,pull,pull push,,no
+S22,practice,1,Wall,,NONE,2,TA,2,pull,pull push,,no
+S22,formal,1,Wall,1,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S22,formal,1,Wall,1,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S22,formal,1,Wall,2,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S22,formal,1,Wall,2,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S22,formal,1,Wall,3,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S22,formal,1,Wall,3,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S22,practice,2,Free,,NONE,1,TA,2,pull,pull push,,no
+S22,practice,2,Free,,NONE,2,Ring,2,pull,pull push,,no
+S22,formal,2,Free,4,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S22,formal,2,Free,4,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S22,formal,2,Free,5,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S22,formal,2,Free,5,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S22,formal,2,Free,6,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S22,formal,2,Free,6,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S23,practice,1,Free,,NONE,1,Ring,2,push,push pull,,no
+S23,practice,1,Free,,NONE,2,TA,2,push,push pull,,no
+S23,formal,1,Free,1,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S23,formal,1,Free,1,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S23,formal,1,Free,2,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S23,formal,1,Free,2,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S23,formal,1,Free,3,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S23,formal,1,Free,3,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S23,practice,2,Wall,,NONE,1,TA,2,push,push pull,,no
+S23,practice,2,Wall,,NONE,2,Ring,2,push,push pull,,no
+S23,formal,2,Wall,4,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S23,formal,2,Wall,4,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S23,formal,2,Wall,5,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S23,formal,2,Wall,5,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S23,formal,2,Wall,6,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S23,formal,2,Wall,6,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S24,practice,1,Free,,NONE,1,TA,2,pull,pull push,,no
+S24,practice,1,Free,,NONE,2,Ring,2,pull,pull push,,no
+S24,formal,1,Free,1,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S24,formal,1,Free,1,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S24,formal,1,Free,2,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S24,formal,1,Free,2,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S24,formal,1,Free,3,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S24,formal,1,Free,3,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S24,practice,2,Wall,,NONE,1,Ring,2,pull,pull push,,no
+S24,practice,2,Wall,,NONE,2,TA,2,pull,pull push,,no
+S24,formal,2,Wall,4,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S24,formal,2,Wall,4,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S24,formal,2,Wall,5,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S24,formal,2,Wall,5,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S24,formal,2,Wall,6,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S24,formal,2,Wall,6,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S25,practice,1,Free,,NONE,1,Ring,2,push,push pull,,no
+S25,practice,1,Free,,NONE,2,TA,2,push,push pull,,no
+S25,formal,1,Free,1,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S25,formal,1,Free,1,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S25,formal,1,Free,2,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S25,formal,1,Free,2,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S25,formal,1,Free,3,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S25,formal,1,Free,3,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S25,practice,2,Wall,,NONE,1,TA,2,push,push pull,,no
+S25,practice,2,Wall,,NONE,2,Ring,2,push,push pull,,no
+S25,formal,2,Wall,4,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S25,formal,2,Wall,4,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S25,formal,2,Wall,5,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S25,formal,2,Wall,5,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S25,formal,2,Wall,6,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S25,formal,2,Wall,6,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S26,practice,1,Wall,,NONE,1,Ring,2,pull,pull push,,no
+S26,practice,1,Wall,,NONE,2,TA,2,pull,pull push,,no
+S26,formal,1,Wall,1,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S26,formal,1,Wall,1,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S26,formal,1,Wall,2,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S26,formal,1,Wall,2,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S26,formal,1,Wall,3,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S26,formal,1,Wall,3,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S26,practice,2,Free,,NONE,1,TA,2,pull,pull push,,no
+S26,practice,2,Free,,NONE,2,Ring,2,pull,pull push,,no
+S26,formal,2,Free,4,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S26,formal,2,Free,4,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S26,formal,2,Free,5,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S26,formal,2,Free,5,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S26,formal,2,Free,6,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S26,formal,2,Free,6,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S27,practice,1,Free,,NONE,1,TA,2,pull,pull push,,no
+S27,practice,1,Free,,NONE,2,Ring,2,pull,pull push,,no
+S27,formal,1,Free,1,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S27,formal,1,Free,1,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S27,formal,1,Free,2,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S27,formal,1,Free,2,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S27,formal,1,Free,3,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S27,formal,1,Free,3,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S27,practice,2,Wall,,NONE,1,Ring,2,pull,pull push,,no
+S27,practice,2,Wall,,NONE,2,TA,2,pull,pull push,,no
+S27,formal,2,Wall,4,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S27,formal,2,Wall,4,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S27,formal,2,Wall,5,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S27,formal,2,Wall,5,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S27,formal,2,Wall,6,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S27,formal,2,Wall,6,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S28,practice,1,Wall,,NONE,1,TA,2,push,push pull,,no
+S28,practice,1,Wall,,NONE,2,Ring,2,push,push pull,,no
+S28,formal,1,Wall,1,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S28,formal,1,Wall,1,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S28,formal,1,Wall,2,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S28,formal,1,Wall,2,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S28,formal,1,Wall,3,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S28,formal,1,Wall,3,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S28,practice,2,Free,,NONE,1,Ring,2,push,push pull,,no
+S28,practice,2,Free,,NONE,2,TA,2,push,push pull,,no
+S28,formal,2,Free,4,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S28,formal,2,Free,4,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S28,formal,2,Free,5,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S28,formal,2,Free,5,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S28,formal,2,Free,6,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S28,formal,2,Free,6,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S29,practice,1,Free,,NONE,1,Ring,2,push,push pull,,no
+S29,practice,1,Free,,NONE,2,TA,2,push,push pull,,no
+S29,formal,1,Free,1,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S29,formal,1,Free,1,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S29,formal,1,Free,2,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S29,formal,1,Free,2,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S29,formal,1,Free,3,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S29,formal,1,Free,3,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S29,practice,2,Wall,,NONE,1,TA,2,push,push pull,,no
+S29,practice,2,Wall,,NONE,2,Ring,2,push,push pull,,no
+S29,formal,2,Wall,4,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S29,formal,2,Wall,4,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S29,formal,2,Wall,5,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S29,formal,2,Wall,5,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S29,formal,2,Wall,6,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S29,formal,2,Wall,6,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S30,practice,1,Wall,,NONE,1,Ring,2,pull,pull push,,no
+S30,practice,1,Wall,,NONE,2,TA,2,pull,pull push,,no
+S30,formal,1,Wall,1,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S30,formal,1,Wall,1,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S30,formal,1,Wall,2,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S30,formal,1,Wall,2,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S30,formal,1,Wall,3,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S30,formal,1,Wall,3,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S30,practice,2,Free,,NONE,1,TA,2,pull,pull push,,no
+S30,practice,2,Free,,NONE,2,Ring,2,pull,pull push,,no
+S30,formal,2,Free,4,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S30,formal,2,Free,4,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S30,formal,2,Free,5,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S30,formal,2,Free,5,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S30,formal,2,Free,6,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S30,formal,2,Free,6,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S31,practice,1,Free,,NONE,1,TA,2,pull,pull push,,no
+S31,practice,1,Free,,NONE,2,Ring,2,pull,pull push,,no
+S31,formal,1,Free,1,T,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S31,formal,1,Free,1,T,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S31,formal,1,Free,2,B,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S31,formal,1,Free,2,B,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S31,formal,1,Free,3,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S31,formal,1,Free,3,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S31,practice,2,Wall,,NONE,1,Ring,2,pull,pull push,,no
+S31,practice,2,Wall,,NONE,2,TA,2,pull,pull push,,no
+S31,formal,2,Wall,4,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S31,formal,2,Wall,4,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S31,formal,2,Wall,5,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S31,formal,2,Wall,5,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S31,formal,2,Wall,6,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S31,formal,2,Wall,6,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S32,practice,1,Free,,NONE,1,Ring,2,push,push pull,,no
+S32,practice,1,Free,,NONE,2,TA,2,push,push pull,,no
+S32,formal,1,Free,1,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S32,formal,1,Free,1,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S32,formal,1,Free,2,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S32,formal,1,Free,2,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S32,formal,1,Free,3,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S32,formal,1,Free,3,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S32,practice,2,Wall,,NONE,1,TA,2,push,push pull,,no
+S32,practice,2,Wall,,NONE,2,Ring,2,push,push pull,,no
+S32,formal,2,Wall,4,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S32,formal,2,Wall,4,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S32,formal,2,Wall,5,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S32,formal,2,Wall,5,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S32,formal,2,Wall,6,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S32,formal,2,Wall,6,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S33,practice,1,Wall,,NONE,1,TA,2,push,push pull,,no
+S33,practice,1,Wall,,NONE,2,Ring,2,push,push pull,,no
+S33,formal,1,Wall,1,T,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S33,formal,1,Wall,1,T,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S33,formal,1,Wall,2,D,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S33,formal,1,Wall,2,D,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S33,formal,1,Wall,3,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S33,formal,1,Wall,3,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S33,practice,2,Free,,NONE,1,Ring,2,push,push pull,,no
+S33,practice,2,Free,,NONE,2,TA,2,push,push pull,,no
+S33,formal,2,Free,4,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S33,formal,2,Free,4,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S33,formal,2,Free,5,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S33,formal,2,Free,5,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S33,formal,2,Free,6,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S33,formal,2,Free,6,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S34,practice,1,Free,,NONE,1,TA,2,pull,pull push,,no
+S34,practice,1,Free,,NONE,2,Ring,2,pull,pull push,,no
+S34,formal,1,Free,1,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S34,formal,1,Free,1,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S34,formal,1,Free,2,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S34,formal,1,Free,2,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S34,formal,1,Free,3,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S34,formal,1,Free,3,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S34,practice,2,Wall,,NONE,1,Ring,2,pull,pull push,,no
+S34,practice,2,Wall,,NONE,2,TA,2,pull,pull push,,no
+S34,formal,2,Wall,4,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S34,formal,2,Wall,4,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S34,formal,2,Wall,5,B,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S34,formal,2,Wall,5,B,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S34,formal,2,Wall,6,D,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S34,formal,2,Wall,6,D,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S35,practice,1,Wall,,NONE,1,TA,2,push,push pull,,no
+S35,practice,1,Wall,,NONE,2,Ring,2,push,push pull,,no
+S35,formal,1,Wall,1,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S35,formal,1,Wall,1,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S35,formal,1,Wall,2,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S35,formal,1,Wall,2,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S35,formal,1,Wall,3,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S35,formal,1,Wall,3,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S35,practice,2,Free,,NONE,1,Ring,2,push,push pull,,no
+S35,practice,2,Free,,NONE,2,TA,2,push,push pull,,no
+S35,formal,2,Free,4,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S35,formal,2,Free,4,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S35,formal,2,Free,5,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S35,formal,2,Free,5,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S35,formal,2,Free,6,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S35,formal,2,Free,6,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S36,practice,1,Wall,,NONE,1,Ring,2,pull,pull push,,no
+S36,practice,1,Wall,,NONE,2,TA,2,pull,pull push,,no
+S36,formal,1,Wall,1,B,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S36,formal,1,Wall,1,B,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S36,formal,1,Wall,2,D,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S36,formal,1,Wall,2,D,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes
+S36,formal,1,Wall,3,T,1,TA,8,pull,pull push pull push pull push pull push,0..7,yes
+S36,formal,1,Wall,3,T,2,Ring,8,pull,pull push pull push pull push pull push,8..15,yes
+S36,practice,2,Free,,NONE,1,TA,2,pull,pull push,,no
+S36,practice,2,Free,,NONE,2,Ring,2,pull,pull push,,no
+S36,formal,2,Free,4,D,1,Ring,8,push,push pull push pull push pull push pull,0..7,yes
+S36,formal,2,Free,4,D,2,TA,8,push,push pull push pull push pull push pull,8..15,yes
+S36,formal,2,Free,5,T,1,TA,8,push,push pull push pull push pull push pull,0..7,yes
+S36,formal,2,Free,5,T,2,Ring,8,push,push pull push pull push pull push pull,8..15,yes
+S36,formal,2,Free,6,B,1,Ring,8,pull,pull push pull push pull push pull push,0..7,yes
+S36,formal,2,Free,6,B,2,TA,8,pull,pull push pull push pull push pull push,8..15,yes

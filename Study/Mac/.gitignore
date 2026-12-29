@@ -1,0 +1,9 @@
+Sessions/
+__pycache__/
+*.apk
+*.log
+*_BurstDebugInformation_DoNotShip/
+
+# Per-user calibration data and locally built APK receipts
+Calibration/
+*.sha256

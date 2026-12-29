@@ -1,0 +1,269 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TA + Ring · Quest 3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#142f35;font:14px/1.6 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:24px}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:22px;letter-spacing:-.5px}h2{font-size:16px;margin-bottom:14px}small,.sub,label,footer{color:#62787b;font-size:13px}strong{font-size:26px;font-weight:600;letter-spacing:-.5px}section{border:1px solid #dce4e1;border-radius:16px;background:white;padding:20px;margin:16px 0}
+button,input,select{background:white;color:inherit;border:1px solid #c8d5d2;border-radius:9px;font:inherit;padding:9px 14px;min-width:0}input{width:160px;font-variant-numeric:tabular-nums}button{cursor:pointer;font-weight:550}button:hover{border-color:#10765e}button:disabled{cursor:default;opacity:.45}.primary{background:#086853;color:white;border-color:#086853}.stop{background:#b83633;color:white;border-color:#b83633;padding:10px 30px}button:active{transform:translateY(1px)}
+.badge{font-size:13px;border-radius:20px;background:#e2e9e7;padding:5px 12px}.ok{background:#d6f5e7;color:#00604c}.danger{background:#ffdfd7;color:#942e21}
+.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}.grid section{margin:0}.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.stat div{display:grid;gap:5px}#scope{background:#102e36;color:#fff;overflow:hidden}#scope small{color:#a6c5c5}canvas{width:100%;display:block;margin:18px 0}.mono,output{font-variant-numeric:tabular-nums}#message{color:#a53425}#help{min-height:53px;margin:12px 0;color:#486164}#progress{display:flex;gap:5px;margin-bottom:13px}i{flex:1;height:5px;border-radius:4px;background:#e6eceb}i.full{background:#119478}#levels{margin:10px 0}#participant{width:90px}#led{font-weight:600}hr{height:1px;background:#e6eceb;border:0;margin:18px 0}footer{margin-top:12px}[hidden]{display:none!important}
+@media(max-width:780px){main{padding:12px}.grid{grid-template-columns:1fr}.stat{grid-template-columns:1fr 1fr}.flex{gap:6px}section{padding:14px}strong{font-size:22px}}
+#setup h2{margin:0}#setup .row{margin:0 0 14px}#setup .stat{margin:10px 0}#setup p.sub{margin-top:10px}
+#setup .setupgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+#setup .setupgrid section{margin:0}#setup .slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+#setup .slots button{display:flex;justify-content:space-between}#setup .slots b{color:#07664d}
+#setup hr{border:0;border-top:1px solid #dce4e1;margin:16px 0}
+#setupAngle{display:inline-block;margin:0 0 18px;font-size:34px}
+[hidden]{display:none!important}@media(max-width:780px){#setup .setupgrid{grid-template-columns:1fr}}
+</style>
+<main>
+<header><div class=flex><h1>TA + Ring</h1><span class=badge id=appLabel>Pilot 40 · v0.4.0</span><span id="mode" class=badge>Not paired</span></div><button class=stop id=stop disabled>STOP (Esc)</button></header>
+<section class=row><div class=flex id=pair><label>Headset IP <input id=ip placeholder="192.168.1.20" autocomplete=off></label><button id=join class=primary>Connect</button></div><div class=flex><span id=led>Waiting to pair</span><button id=leave hidden>Disconnect</button></div></section>
+<div id=message role=alert></div><div id=sent hidden style="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9;background:#086853;color:white;font-size:18px;border-radius:12px;padding:10px 22px"></div>
+<div id=setup hidden>
+ <section class=row><div><h2>Movement baseline</h2><p id=baseName></p><small id=baseDetail></small></div><span class="badge ok" id=baseMark></span></section>
+ <section>
+  <div class=row><h2>eTactileKit · 604FE0</h2><div class=flex>
+    <button id=boardJoin class=primary>Connect board</button><button id=boardRelease>Disconnect board</button><button id=setupResume>Resume setup</button>
+  </div></div>
+  <div class=stat><div><small>Board link</small><strong id=kitState>—</strong></div><div><small>Electrodes</small><strong id=kitCount>—</strong></div>
+  <div><small>Firmware</small><strong id=kitVersion>—</strong></div><div><small>Commanded output</small><strong id=kitCommand>—</strong></div></div>
+  <p id=kitHint class=sub></p>
+ </section>
+ <div class=setupgrid>
+  <section><div class=row><h2>Electrical settings</h2><span id=stage class=badge></span></div>
+    <div class="flex row"><div><small>Selected level</small><br><strong id=setLevel>0</strong></div><div class=flex>
+      <button id=less aria-label="Lower level">−</button><button id=more aria-label="Raise level">+</button><button id=resetLevel>Zero</button>
+    </div></div>
+    <div class=slots>
+     <button id=saveT0>T low <b id=T0>—</b></button><button id=saveT1>T high <b id=T1>—</b></button>
+     <button id=saveD0>D low <b id=D0>—</b></button><button id=saveD1>D high <b id=D1>—</b></button>
+    </div>
+    <div class=flex><button id=editMode class=primary>Edit settings</button><button id=writeSetup>Save settings</button></div>
+    <p class=sub id=settingHint></p>
+    <hr><div class=flex><button id=benchMode>Bench calibration</button><small id=guardNote></small></div>
+  </section>
+  <section><div class=row><h2>Body calibration</h2><span id=bodyState class=badge></span></div>
+    <small>Elbow flexion</small><br><strong id=setupAngle>—</strong>
+    <div class=row><button id=bodyZero>Set straight</button><b id=zeroValue></b></div>
+    <div class=row><button id=bodyRom>Set max flexion</button><b id=romValue></b></div>
+    <div class=row><button id=bodyLength>Measure reach</button><b id=lengthValue></b></div>
+    <p class=sub>These measures belong to this setup. No movement trials are required.</p>
+  </section>
+ </div>
+ <p class=sub id=setupNote role=status></p>
+</div>
+<div id=studyView>
+<section id=kitbar hidden style="font-size:18px;font-weight:600"></section>
+<section class=stat id=sStat hidden><div><small>Participant / phase</small><strong id=phase>—</strong></div><div><small>Posture / task</small><strong id=condition>—</strong></div><div><small>Path / direction</small><strong id=trial>—</strong></div><div><small>Elbow flexion</small><strong id=angle>—</strong></div></section>
+<section id=sDesign hidden><div class=row><h2 id=designTitle>Conditions: 2 stances × 3 feedback = 6 blocks</h2><small id=designNote>each block: 25 cm straight · 4 cm clearance · 6 pushes + 6 pulls · 72 total</small></div>
+<div id=design></div></section>
+<div class=grid id=mainGrid><section id=scope hidden><div class=row><h2>Ring centre</h2><small>top view · last 12 s</small></div>
+<p id=steer class=sub></p><canvas id=plot width=1000 height=440></canvas>
+<div class=row><span id=tracking>Waiting for headset</span><small id=position>lateral X / forward Z</small></div>
+</section><section id=sProc>
+<div class=row><h2>Procedure</h2><span class=sub id=block>Block 0 / 6</span></div><div id=progress></div>
+<p id=quality class=badge hidden></p><p id=schedule class=sub></p><p id=help>Put the computer and headset on the same trusted Wi-Fi. Start the app and enter the IP it shows.</p>
+<div id=begin class=flex hidden><label id=participantField>Participant <input id=participant type=number min=1 max=9999 required placeholder="1–9999"></label><button id=start class=primary disabled>Start</button></div>
+<div id=cal hidden><div class=flex><button data-act=zero>Set straight</button><button data-act=rom>Set max flexion</button><button data-act=length>Set arm length</button></div><div id=measures class=sub></div>
+<div id=live hidden><hr><div class=flex><button data-act=connect>Reconnect kit + re-measure arm</button><button id=toggle>Calibrate</button></div><div id=adjust hidden><div id=levels></div><div class=flex><button data-act=down>−</button><button data-act=up>＋</button><button data-act=drop>Drop to 0</button></div>
+<div class=flex><button data-act=t-low>T low</button><button data-act=t-high>T high</button><button data-act=p-low>D low</button><button data-act=p-high>D high</button></div></div></div></div>
+<div id=drift hidden><button data-act=pulse>Reference pulse</button> <select id=rating></select><button id=rate>Record</button></div>
+<hr><div class=flex><button id=gobtn data-act=go class=primary hidden>Start path (Space)</button><button id=autobtn data-act=auto hidden></button><button id=next data-act=next class=primary disabled>Continue</button><button id=resume data-act=resume hidden>Resume</button><output id=step></output></div>
+</section></div>
+<section id=sLogs hidden><div class=row><div><h2>Logs</h2><p id=stem class=sub>Synced to the Sessions folder after pairing</p></div><button id=download disabled>Export 4 CSVs (ZIP)</button></div><p id=sync class=sub></p><p id=report hidden></p></section>
+<p class=sub id=pilotKeys hidden><b>No output</b> · 1–20 Standing · 21–40 Seated with back support<br>Press right A once per posture. Paths advance automatically. Right B or Esc pauses. R resumes. D exports.</p>
+<p class=sub id=oldKeys hidden>Dry run · Esc pauses. R resumes. D exports.</p>
+</div>
+<footer><span>Trusted LAN only · closing or hiding this page pauses the study</span><span>Pause with B on the right controller</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v,show=(id,v)=>$(id).hidden=!v;
+let state={},points=[],prev='',file='',busyUntil=0;
+const header={'X-Study':'__TOKEN__'},ctx=$('plot').getContext('2d');
+for(let i=0;i<=10;i++)$('rating').add(new Option('NRS '+i,i))
+const orders=[['Baseline','Tactile','Discomfort'],['Baseline','Discomfort','Tactile'],['Tactile','Baseline','Discomfort'],['Tactile','Discomfort','Baseline'],['Discomfort','Baseline','Tactile'],['Discomfort','Tactile','Baseline']];
+function design(n,current){const wall=Math.floor((n-1)/6)%2===0,stances=wall?['Wall','Free']:['Free','Wall'];let k=0;
+$('design').innerHTML=stances.map(st=>'<div class=flex style="margin:6px 0"><b style="width:48px">'+st+'</b>'+orders[(n-1)%6].map(c=>{k++;return '<span class="badge'+(k===current?' ok':'')+'">'+k+'. '+c+'</span>'}).join('')+'</div>').join('')}
+const notes={Idle:'Check the participant number. One headset app launch per participant.',Calibration:'Set straight, max flexion and arm length. A dry run can just press Continue.',PreFatigue:'Wait for the participant to rate current arm fatigue in VR.',StanceIntro:'Check stance and space, then Continue to practice.',Practice:'Two pushes and two pulls. Hold the ring on the start guide until green. Move along the wire past the blue guide.',Announce:'Confirm this block, then Continue.',WarmUp:'Continue after the warm-up movement.',DriftCheck:'Re-check sensation and record the rating.',Task:'Return to the start spot. In manual mode press Space to release each path. Watch tracking.',Questionnaire:'Five VR ratings. Exclude calibration and reference checks. Point and pull the trigger to select, then Next.',Rest:'Resting. Continue ends the rest early.',StanceBreak:'Change stance, then Continue.',Done:'Finished. Wait for the four files to sync, then quit the headset app.'}
+// The personal pilot uses a stable log ID. The headset timestamps each session.
+const pilotParticipant='9007';
+const isPilot=s=>['pilot_dry_v2','pilot_dry_v3'].includes(s.protocol);
+const locked=s=>s.dry===true&&s.outputLocked===true&&s.kit===false&&s.output===0&&s.target===0;
+function startId(){return isPilot(state)?pilotParticipant:$('participant').value}
+const pilotNotes={
+ Idle:'Select Start to begin your personal pilot. Keep this page visible while wearing the headset.',
+ Calibration:'1–20 · Standing. Face forward. Extend your right arm at shoulder height. Press right A and hold the pose for 3 seconds.',
+ PreFatigue:'In VR, rate arm and shoulder fatigue. Select a number with the trigger, then Next or Finish.',
+ StanceIntro:'Stay standing, lower your arm and look ahead. Practice starts automatically.',
+ Practice:'Practice both tasks. Return to the start spot and hold on orange until green. No Space needed.',
+ Announce:'Keep the same stance and face forward. The next set starts automatically.',
+ Task:'Return to the start spot and hold on orange until green.',
+ Questionnaire:'Rate current arm and shoulder fatigue in VR. Finish to continue.',
+ Rest:'Rest your arm. The next stage starts automatically after 15 seconds.',
+ StanceBreak:'21–40 · Seated with back support. Face forward and keep your right elbow clear. Press right A and hold still for 3 seconds.',
+ Done:'All 40 paths finished. Keep the app open until all four files are synced.'
+};
+function plot(){
+ctx.clearRect(0,0,1000,440);ctx.lineWidth=1;ctx.strokeStyle='#36515a';ctx.beginPath();
+for(let i=0;i<1000;i+=100){ctx.moveTo(i,0);ctx.lineTo(i,440)}for(let i=20;i<440;i+=100){ctx.moveTo(0,i);ctx.lineTo(1000,i)}ctx.stroke();
+if(!points.length){ctx.fillStyle='#91b4b6';ctx.font='24px system-ui';ctx.textAlign='center';ctx.fillText('Waiting for a path',500,226);return}
+ctx.beginPath();ctx.lineWidth=6;ctx.strokeStyle='#66e2bc';ctx.lineJoin='round';let x,y;for(let p of points){x=500+p[0]*500;y=400-p[1]*500;ctx.lineTo(x,y)}ctx.stroke();ctx.beginPath();ctx.fillStyle='white';ctx.arc(x,y,10,0,Math.PI*2);ctx.fill()}
+const setupButtons={boardJoin:'connect',boardRelease:'release',setupResume:'resume',less:'down',more:'up',resetLevel:'drop',
+ saveT0:'t-low',saveT1:'t-high',saveD0:'p-low',saveD1:'p-high',writeSetup:'save-settings',bodyZero:'zero',bodyRom:'rom',bodyLength:'length'};
+for(const [id,cmd] of Object.entries(setupButtons))$(id).onclick=()=>send(cmd);
+$('editMode').onclick=()=>send(state.draft||state.calibration||state.bench?'cal-off':'edit');
+$('benchMode').onclick=()=>{
+ if(!state.guarded||!state.kit||!state.outputLocked)return;
+ if(confirm('Non-human bench test only. Confirm that an isolated instrumented test load is connected, nobody is attached, and the independent cutoff is ready.'))send('bench-request');
+};
+function renderSetup(v,s,on){
+ const ref=v.baseline, valid=on&&s.build==='0.5.0'&&s.phase==='Calibration';
+ const ready=valid&&!s.paused, board=valid&&s.kit&&s.boardId==='604FE0', live=ready&&board&&s.guarded&&s.calibration&&!s.outputLocked;
+ const locked=valid&&s.outputLocked&&s.dry&&s.output===0&&s.target===0, edit=ready&&locked&&s.draft;
+ const neutral=ready&&locked&&!s.bench&&!s.draft;
+ put('appLabel','Kit setup · v0.5.0');put('led',on?'Quest connected':v.message);
+ show('pair',!v.online);show('leave',v.online);$('stop').disabled=!on;
+ put('mode',!on?'Offline':s.paused?'Stopped':locked?'Output locked':live?'Bench calibration':'Check output');
+ $('mode').className='badge '+(locked&&!s.paused?'ok':'danger');
+ put('baseName',ref?ref.participant+' · '+ref.scored+' scored movements · '+ref.practice+' practice':'No baseline selected');
+ put('baseDetail',ref?ref.reference+' · Reference only':'Setup is independent of the movement study.');
+ put('baseMark',ref?'Baseline saved':'Optional');
+ put('kitState',board?'Connected':'Offline');put('kitCount',board?s.electrodes:'—');put('kitVersion',board?s.boardFw:'—');
+ put('kitCommand',valid?s.output:'—');
+ put('kitHint',board?s.boardId+' · '+s.boardIp+' · Command status only. Electrode output is not measured.':'Connect the board separately from the headset. Connection starts at zero.');
+ show('boardJoin',!board);$('boardJoin').disabled=!neutral||!s.profileReady;
+ show('boardRelease',board);show('setupResume',valid&&s.paused);
+ put('stage',live?'Bench only':edit?'Editing · no output':s.bench?'Local confirmation':'Settings only');
+ put('setLevel',valid?s.level:'—');
+ for(const [key,val] of Object.entries({T0:s.t0,T1:s.t1,D0:s.p0,D1:s.p1}))put(key,val||'—');
+ for(const id of ['less','more','saveT0','saveT1','saveD0','saveD1'])$(id).disabled=!edit&&!live;
+ $('resetLevel').disabled=!valid;
+ $('editMode').disabled=!ready||!(locked||live);put('editMode',live||s.bench?'Stop calibration':edit?'Finish editing':'Edit settings');
+ $('writeSetup').disabled=!ready||!locked||s.bench;
+ $('benchMode').disabled=!(board&&s.guarded&&neutral&&s.tracking&&s.controllerValid);
+ put('guardNote',!board?'Board offline':!s.guarded?'Unavailable · firmware lacks output timeout':s.bench?'Confirm on the headset':'Instrumented test load only');
+ put('settingHint',live?'Manual bench mode. B or Esc stops output.':edit?'Choose a level, then select a slot. Saving records a draft only.':'Saved settings are never applied automatically.');
+ put('setupAngle',valid&&s.tracking?s.angle.toFixed(1)+'°':'—');
+ put('bodyState',valid&&s.tracking?'Arm tracked':'Check tracking');
+ $('bodyZero').disabled=!ready||!locked||!s.tracking||s.bench;
+ $('bodyRom').disabled=$('bodyZero').disabled||!s.zeroSet;
+ $('bodyLength').disabled=$('bodyZero').disabled||!s.controllerValid;
+ put('zeroValue',valid&&s.zeroSet?s.elbowZero.toFixed(1)+'°':'—');
+ put('romValue',valid&&s.romSet?s.elbowRom.toFixed(1)+'°':'—');
+ put('lengthValue',valid&&s.length>0?(100*s.length).toFixed(1)+' cm':'—');
+ put('setupNote',!valid?'Waiting for TA Ring Setup.':s.note||'');
+}
+
+function render(v){
+let s=state=v.state||{},on=v.online&&!!s.phase,pilot=isPilot(s);
+const setup=s.protocol==='kit_setup_v1';
+show('setup',setup);show('studyView',!setup);
+if(setup){renderSetup(v,s,on);return}
+put('appLabel',pilot?'Baseline 40 · v0.4.0':'Study console');
+const compatible=locked(s)&&(pilot?s.protocol==='pilot_dry_v3'&&s.build==='0.4.0':s.protocol==='ring_wire_v1'), run=on&&!s.paused&&compatible;
+show('oldKeys',on&&!pilot&&compatible);show('pilotKeys',!on||pilot);
+put('designTitle',pilot?'TA + Ring · 40 paths · Output locked':'Conditions: 2 stances × 3 feedback = 6 blocks');
+put('designNote',pilot?'8 practice + 32 baseline · 4 pushes + 4 pulls per set':'each block: 25 cm straight · 4 cm clearance · 6 pushes + 6 pulls · 72 total');
+show('quality',pilot&&on&&s.phase!=='Done');
+if(pilot&&on){
+ const ready=s.controllerValid&&s.fourValid&&s.tracking;
+ $('quality').className='badge '+(ready?'ok':'danger');
+ put('quality','Controller '+(s.controllerValid?'OK':'check')+' · Arm '+(s.tracking?'OK':'check')+' · Hand '+(s.handValid?'OK':'missing')+
+   ' · Hand valid '+Math.round(s.handPercent||0)+'% · Body '+Math.round(s.bodyHz||0)+' Hz');
+}
+{const started=on&&s.phase!=='Idle',path=on&&['Practice','Task'].includes(s.phase);
+ show('sStat',started);show('sDesign',on&&!started);show('scope',path);show('sLogs',started);
+ $('mainGrid').style.gridTemplateColumns=path?'':'1fr'}
+show('pair',!v.online);show('leave',v.online);put('led',v.message);put('mode',on?(compatible?'Dry run (no output)':'Read only'):'Not paired');$('mode').className='badge '+(on?(compatible?'ok':'danger'):'');
+$('stop').disabled=!on;
+show('begin',on&&s.phase==='Idle');
+show('participantField',!pilot);
+put('start',pilot?'Start · P'+pilotParticipant:'Start');
+$('start').disabled=!run||s.phase!=='Idle'||!/^[1-9][0-9]{0,3}$/.test(startId());
+show('cal',run&&!pilot&&s.phase==='Calibration');show('live',false);show('adjust',s.calibration);show('drift',run&&s.phase==='DriftCheck'&&!s.dry);
+show('resume',on&&compatible&&s.paused);const inPath=run&&['Practice','Task'].includes(s.phase);show('gobtn',inPath&&!pilot);show('autobtn',inPath&&!pilot);put('autobtn',s.manual?'Manual start: ON (A to switch to auto)':'Auto start: ON (A to switch to manual)');$('next').disabled=!run||!['Calibration','StanceIntro','Announce','WarmUp','DriftCheck','Rest','StanceBreak'].includes(s.phase);
+if(pilot) $('next').disabled=true;
+put('next','Continue');
+show('next',on&&!pilot);
+put('phase',on?s.participant+' · '+(s.paused?'Paused':s.phase):'—');put('condition',on?[s.stance,pilot?s.task:s.condition].filter(Boolean).join(' / ')||'—':'—');put('trial',on&&s.trial?s.trial+'/'+s.count+' · '+s.direction:'—');put('angle',on&&s.tracking?s.angle.toFixed(1)+'°':'—');
+put('block',!on?'':pilot?(s.finished||0)+' / '+s.total+' complete'+(s.segment?' · '+s.segment:''):'Block '+(on?s.block:0)+' / 6');
+const started=on&&s.phase!=='Idle';if(pilot) put('design',s.schedule);else design(started?Math.max(1,parseInt(s.participant.slice(1),10)):Math.max(1,parseInt($('participant').value,10)||1),started?s.block:0);
+put('steer',on&&s.trial&&s.width?'Ring-and-Wire · '+s.pathLength.toFixed(0)+' cm · clearance '+s.width.toFixed(0)+' cm · offset '+(s.radialMm??0).toFixed(1)+' mm · elapsed '+s.elapsed.toFixed(2)+' s · previous '+s.lastTime.toFixed(2)+' s':'Ring-and-Wire · 25 cm · 4 cm clearance');
+if(pilot&&s.trial) put('steer',s.task+' · 25 cm · '+(s.task==='TA'?'Free path':'4 cm clearance')+' · Offset '+(s.radialMm||0).toFixed(1)+' mm · '+s.elapsed.toFixed(2)+' s · Last '+s.lastTime.toFixed(2)+' s');
+$('progress').innerHTML=Array.from({length:pilot?s.total:6},(_,i)=>i<(pilot?s.finished:on?s.block:0)?'<i class=full></i>':'<i></i>').join('');
+put('schedule',on&&s.phase!=='Idle'?s.schedule:'');put('help',on?(s.paused?'Paused. Check the kit, stance and tracking, then Resume.':notes[s.phase]||'')+(s.note?' '+s.note:''):'Start the app in the headset and enter the IP it shows.');
+if(on&&pilot){
+ const pose=s.phase==='StanceBreak'?'SeatedSupported':s.phase==='Calibration'?'Standing':s.stance;
+ const name=pose==='SeatedSupported'?'Seated · back support':pose==='Standing'?'Standing':pose;
+ put('condition',[name,inPath?s.task:''].filter(Boolean).join(' / ')||'—');
+
+ const task=inPath?(s.task==='TA'?' TA allows any route through the target.':' Follow the wire. Continue if red.'):'';
+ put('help',(s.paused?'Paused. Check stance and tracking. Resume on the Mac.':(pilotNotes[s.phase]||'')+task)+(s.note?' '+s.note:''));
+}
+if(on&&compatible&&pilot&&s.phase==='Idle'&&(!s.controllerValid||!s.tracking))
+ put('help','Select Start, then put on the headset and wake the right controller. Press right A only when tracking is ready.');
+if(on&&!compatible) put('help','Start blocked. Use the matching output-locked headset build. Old pilot sessions are read-only.');
+put('measures',on?'Straight '+(s.zeroSet?'✓':'—')+' · Flexion '+(s.romSet?'✓':'—')+' · Arm length '+s.length.toFixed(2)+' m':'');
+show('kitbar',on&&!s.dry);if(on&&!s.dry){put('kitbar',!s.kit?'Kit disconnected · read only':s.calibration?'CALIBRATING: level '+s.level+' · read only (T '+s.t0+' / '+s.t1+'   D '+s.p0+' / '+s.p1+')':'Connected · '+s.mode+' · commanded '+s.output+(s.phase==='Calibration'?' · read only':'')+'   (T '+s.t0+' / '+s.t1+'   D '+s.p0+' / '+s.p1+')');$('kitbar').style.background=!s.kit?'#ffdfd7':s.calibration?'#ffe9b0':'#d6f5e7'}
+put('toggle',s.calibration?'End calibration':'Calibrate');put('levels','Level '+s.level+'　T '+s.t0+' / '+s.t1+'　D '+s.p0+' / '+s.p1);
+put('step',inPath?[s.step,s.direction,s.manual?'Manual':'Auto-advance'].join(' '):'');put('tracking',on?(s.tracking?'Tracking OK':'Not tracked')+' · '+(s.dry?'Output locked':s.mode+' · '+s.output):'Waiting for headset');
+ if(pilot&&inPath&&compatible)put('tracking',(s.tracking?'Tracking OK':'Check tracking')+' · Output locked · '+(s.phase==='Practice'?'Practice':s.shadowZone?'Simulated ramp '+Math.round(100*s.shadowRamp)+'%':'Simulated limit off'));
+let key=[s.phase,s.block,s.segment,s.trial].join('-');if(prev!==key||!on||s.paused)points=[];prev=key;
+if(run&&s.trial){points.push([s.x,s.z,Date.now()]);points=points.filter(p=>Date.now()-p[2]<12000)}
+put('position',on&&s.trial?'X '+s.x.toFixed(2)+' m  Z '+s.z.toFixed(2)+' m  head Z '+s.headZ.toFixed(2)+' m':'lateral X / forward Z');plot();
+let entries=Object.entries(v.sizes||{}),synced=entries.length===4&&entries.every(([k,[a,b]])=>a===b&&b>0);file=v.stem||'';put('stem',file||'Synced to the Sessions folder after pairing');put('sync',entries.map(([k,[a,b]])=>k+' '+a+'/'+b+' B').join('　'));$('download').disabled=!synced||(pilot&&(!on||s.phase!=='Done'||!v.finalSynced));
+const final=pilot&&on&&s.phase==='Done'&&v.finalSynced;
+show('report',final);
+if(final){
+ put('help','Movement baseline saved. Open TA Ring Setup for calibration. The 40 paths will not repeat.');
+ const q=v.quality;
+ const posture=[q?.A1_median_abs_shoulder_yaw_deg,q?.A2_median_abs_shoulder_yaw_deg];
+ const yaw=posture.every(Number.isFinite)?' Estimated shoulder yaw (A1 / A2) '+posture.map(v=>v.toFixed(1)+'°').join(' / ')+'.':'';
+ const shadow=q?.shadow_paths==null?'':' Simulated limit active on '+q.shadow_paths+'/32 baseline paths.';
+ const coverage=q?.four_valid_fraction==null?'no new body samples':(q.four_valid_fraction*100).toFixed(1)+'% four-point coverage';
+ put('report',!q||q.pending?'Checking logs…':q.error||((q.complete?'Complete':'Check files')+' · '+q.trials+' paths · '+q.surveys+' surveys · '+q.anchors+' anchors · '+coverage+' · Summary and quality CSVs in Sessions.'+shadow+yaw));
+}
+}
+let flashTimer;function flash(text){put('sent',text);show('sent',true);clearTimeout(flashTimer);flashTimer=setTimeout(()=>show('sent',false),1500)}
+async function send(cmd,opts={}){
+if(location.protocol==='file:'){if(cmd==='stop'||cmd==='resume')demo.paused=cmd==='stop';return}if(!['stop','cal-off','release','drop'].includes(cmd)&&Date.now()<busyUntil)return;busyUntil=Date.now()+360;put('message','');try{let r=await fetch('/control',{method:'POST',headers:header,body:JSON.stringify({cmd,phase:state.phase,block:state.block,...opts})}),v=await r.json();if(!r.ok)throw Error(v.error);flash(v.saved?'Saved '+v.saved:'Sent: '+cmd)}catch(e){put('message',e.message)}}
+$('join').onclick=()=>send('pair',{ip:$('ip').value.trim()});$('leave').onclick=()=>send('disconnect');$('start').onclick=()=>send('start-'+startId());$('stop').onclick=()=>send('stop');
+const press=el=>{if(el&&!el.disabled&&el.offsetParent!==null){el.click();return true}return false},act=a=>press(document.querySelector('[data-act="'+a+'"]'));
+document.onkeydown=e=>{
+ if(e.code==='Escape'){e.preventDefault();document.activeElement.blur();send('stop');return}
+ if(state.protocol==='kit_setup_v1')return;
+ if(e.ctrlKey||e.metaKey||e.altKey||e.key==='Tab')return;
+ const id=document.activeElement.id;
+ if(id==='ip'||id==='participant'){
+  if(e.key==='Enter'){e.preventDefault();document.activeElement.blur();press($(id==='participant'?'start':'join'))}return}
+ const k=e.code,digit=/^(Digit|Numpad)[0-9]$/.test(k)?k.slice(-1):'',drift=!$('drift').hidden;
+ if(k==='KeyI'){e.preventDefault();$('ip').focus();return}
+ if(k==='KeyN'&&!$('begin').hidden&&!$('participantField').hidden){e.preventDefault();$('participant').focus();$('participant').select();return}
+ if(!(k==='Enter'||k==='NumpadEnter'||k==='Space'||digit||/^(Key[RKCFMQWEDTA]|Arrow(Up|Down))$/.test(k)))return;
+ e.preventDefault();
+ if(e.repeat)return;
+ if(k==='Enter'||k==='NumpadEnter'){press($('start'))||press($('next'))}
+ else if(k==='Space'){press($('gobtn'))}
+ else if(k==='KeyA'){press($('autobtn'))}
+ else if(drift&&(digit||k.startsWith('Arrow'))){const r=$('rating');r.value=digit?digit:Math.min(10,Math.max(0,+r.value+(k==='ArrowUp'?1:-1)))}
+ else if(digit){if(digit==='0')act('drop');else act({1:'zero',2:'rom',3:'length'}[digit])}
+ else if(k==='ArrowUp')act('up');else if(k==='ArrowDown')act('down');
+ else if(k==='KeyR')press($('resume'));else if(k==='KeyK')act('connect');else if(k==='KeyC')press($('toggle'));
+ else if(k==='KeyF')act('pulse');else if(k==='KeyM')press($('rate'));else if(k==='KeyD')press($('download'));
+ else act({KeyQ:'t-low',KeyW:'t-high',KeyE:'p-low',KeyT:'p-high'}[k]);
+};
+$('rate').onclick=()=>send('rate-'+$('rating').value);$('toggle').onclick=()=>send(state.calibration?'cal-off':'cal-on');document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>send(b.dataset.act));
+$('download').onclick=async()=>{let r=await fetch('/export',{headers:header});if(!r.ok)return put('message','Waiting for files to sync');let a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=file+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+async function poll(){try{let r=await fetch('/status',{headers:header});render(await r.json())}catch(e){render({message:'Console stopped. Run Start again.'})}setTimeout(poll,150)}
+const demo={protocol:'pilot_dry_v3',build:'0.4.0',outputLocked:true,kit:false,output:0,target:0,task:'TA',segment:'S1',finished:6,total:40,handValid:true,controllerValid:true,handPercent:100,fourValid:true,bodyHz:60,radialMm:0,phase:'Task',participant:'P9007',block:1,stance:'Standing',condition:'B',trial:3,count:8,width:4,pathLength:25,elapsed:0,lastTime:2.5,direction:'Push',tracking:true,step:'Running',angle:0,length:0.65,x:0,z:0,headZ:0,paused:false,dry:true,schedule:'Standing: TA + Ring   /   Seated with back support: Ring + TA'};
+if(location.protocol==='file:'){
+let sample=0;
+setInterval(()=>{
+ if(!demo.paused){sample=(sample+.1)%2.5;const f=sample/2.5;demo.elapsed=sample;demo.x=.17+.008*Math.sin(f*7);demo.radialMm=Math.abs(demo.x-.17)*1000;demo.z=.34+.25*f;demo.angle=102-f*70;demo.headZ=Math.sin(sample)*.02}
+ render({state:demo,online:true,message:'Simulated data · no device'});
+ show('leave',false);put('mode','Offline demo');put('stem','The demo saves nothing. Run Start to pair.');
+ put('help','Simulated path. Try STOP and Resume. Run Start to connect.');
+},100)
+}else poll()
+</script></html>

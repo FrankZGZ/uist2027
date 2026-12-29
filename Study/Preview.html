@@ -1,0 +1,177 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elbow SIID · Ring-and-Wire</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f5;color:#152f39;margin:0;font:15px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:4vh auto;padding:0 24px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #c7d1d4;padding-bottom:15px}strong,small{letter-spacing:.1em;font-weight:bold}small{color:#55717b}h1{font-size:30px;margin:24px 0 5px}input,button,select{font:inherit;border:1px solid #becacd;padding:6px 11px;background:white;border-radius:7px;color:inherit}input{width:76px}button{cursor:pointer}button:hover{background:#e4f7f2}section{background:#102835;border-radius:16px;color:white;padding:18px 22px;margin:18px 0}svg{display:block;width:100%;touch-action:none;cursor:crosshair}#hint{color:#8ef1d5;font-size:17px}#stats{font-variant-numeric:tabular-nums}#seq{display:flex;gap:6px;margin-top:26px}#seq button{flex:1;font-size:14px;padding:10px 0}#seq .on{background:#136a60;color:white;border-color:#136a60}p{color:#56707b}#bar{height:6px;background:#294957;border-radius:4px;overflow:hidden}#fill{width:0;height:100%;background:#75e6cb}#next{background:#12665c;color:white}#next:disabled{opacity:.45;cursor:default}@media(max-width:650px){#seq{flex-wrap:wrap}#seq button{min-width:30%}main{padding:0 12px}h1{font-size:23px}}
+</style>
+<main><header><strong>ELBOW / SIID　·　桌面预览</strong><span>仅鼠标模拟　·　无设备输出</span></header>
+<div class=row><h1>让白环沿直杆移动</h1><label>参与者编号　<input type=number id=pid min=1 max=9999 value=1></label></div>
+<div id=seq></div>
+<section><div class=row><b id=label></b><span id=stats>—</span></div>
+<svg id=board viewBox="0 0 940 340"><defs><pattern id=grid width=32 height=32 patternUnits="userSpaceOnUse"><circle cx=16 cy=16 r=1 fill="#284958"/></pattern></defs><rect width="940" height="340" fill="url(#grid)"/><g fill="none">
+<path d="M145 170H795" stroke="#7baec7" stroke-width="26"/>
+<path d="M145 170H795" stroke="#bbdbe7" stroke-width="2"/>
+<path d="M145 70V270M795 70V270" stroke="#86adbf" stroke-dasharray="4 6" stroke-width="2"/>
+<path d="M145 118H795M145 222H795" stroke="#466975" stroke-dasharray="4 6" stroke-width="2"/>
+<ellipse id=start rx="30" ry="107" stroke-width="6" stroke="#ffd26b"/>
+<ellipse id=end rx="30" ry="107" stroke-width="6" stroke="#599fff"/>
+<path id=trace stroke="#77e4cb" stroke-width="3"/>
+<ellipse id=dot rx="21" ry="78" stroke-width="26" stroke="white"/>
+<circle id=center r="5" fill="#fff" stroke="#122e36" stroke-width="2"/>
+</g><g font-size="16" fill="#aac8d4" text-anchor="middle"><text x="145" y="314">近端</text><text x="470" y="314">25 cm</text><text x="795" y="314">远端</text></g></svg>
+<div id=bar><div id=fill></div></div><div class=row style="margin-top:16px"><span id=hint></span><span id=meter></span></div></section>
+<footer><div class=row><select id=trial></select><button id=redo>重试</button></div><div class=row><button id=save>导出预览 CSV</button><button id=next disabled>下一条 →</button></div></footer>
+<p>将白环中心对准橙色起始圈，停留到变绿。环心通过入口后开始计时，越过蓝色出口时结束。环变红时继续完成动作。移出画布可重试。点击上方区块切换条件。</p>
+<p>侧视图只模拟上下偏差，虚线标出环心的 ±2 cm 范围。6 块各推拉 6 次，块内顺序仅供预览。页面不连接设备，不估算肘角，导出的数据仅用于检查流程。</p></main>
+<script>
+const $ = id => document.getElementById(id);
+const names = ['Baseline','Tactile','Discomfort'], orders = ['012','021','102','120','201','210'];
+const svg = $('board'), scale = 26, length = 25 * scale, y0 = 170;
+let id, plan, list, blockIndex, trialIndex, trial, side, origin, state, hold, deadline, previous;
+let entry, crossings, outside, retreats, behind, trace, logs = [];
+
+function setup() {
+  id = Math.max(1, Math.min(9999, Math.floor(+$('pid').value) || 1));
+  $('pid').value = id;
+  plan = [];
+  for (let s = 0; s < 2; s++) {
+    const stance = (s + Math.floor((id-1)/6)) % 2 ? 'Free' : 'Wall';
+    for (const c of orders[(id-1)%6]) plan.push({stance, condition:names[c]});
+  }
+  block(0);
+}
+
+function block(i) {
+  blockIndex = i;
+  $('seq').replaceChildren();
+  plan.forEach(({stance,condition},j) => {
+    const button = document.createElement('button');
+    button.innerHTML = stance + '<br><b>' + condition + '</b>';
+    button.className = i === j ? 'on' : '';
+    button.onclick = () => block(j);
+    $('seq').append(button);
+  });
+  list = [];
+  for (let rep = 0; rep < 6; rep++)
+    for (let push of [true,false]) list.push({w:4,push});
+  // Stable demonstration order. Unity owns the experimental randomisation.
+  let seed = id * 1000 + i + 1;
+  for (let n = list.length - 1; n > 0; n--) {
+    seed = seed * 16807 % 2147483647;
+    const j = Math.floor(seed / 2147483647 * (n + 1));
+    [list[n], list[j]] = [list[j], list[n]];
+  }
+  $('trial').replaceChildren();
+  list.forEach((t,j) => $('trial').add(new Option((j+1)+' / 12　'+t.w+' cm　'+(t.push?'推':'拉'),j)));
+  reset(0);
+}
+function put(name,x,y) {
+  $(name).setAttribute('cx',x);
+  $(name).setAttribute('cy',y);
+}
+function reset(n) {
+  clearTimeout(hold);
+  clearTimeout(deadline);
+  state = 'ready';
+  hold = previous = null;
+  trialIndex = n;
+  trial = list[n];
+  crossings = retreats = 0;
+  outside = behind = false;
+  side = trial.push ? 1 : -1;
+  origin = 470 - side * length/2;
+  $('trial').value = n;
+  $('label').textContent = '第 '+(blockIndex*12+n+1)+' / 72 条　·　'+(trial.push?'向右推 →':'← 向左拉');
+  $('stats').textContent = '杆径 1 cm　环内径 5 cm　净宽 4 cm';
+  $('trace').setAttribute('d','');
+  put('start',origin - side*2*scale,y0);
+  put('end',origin + side*length,y0);
+  put('dot',-150,-150);
+  put('center',-150,-150);
+  $('dot').setAttribute('stroke','white');
+  $('start').setAttribute('stroke','#ffd26b');
+  $('next').disabled = true;
+  $('fill').style.width = '0%';
+  $('hint').textContent = '在橙色起始圈中心停留 0.3 秒，变绿后出发';
+  $('meter').textContent = '入口和出口之间计时';
+}
+function finish(ms,inside) {
+  clearTimeout(deadline);
+  state = 'done';
+  const ok = ms <= 30000;
+  const result = ok ? (inside?'出口在界内':'出口越界') : '超时';
+  const seconds = (Math.min(ms,30000)/1000).toFixed(3);
+  $('hint').textContent = result+'　·　'+seconds+' 秒';
+  $('meter').textContent = '碰杆 '+crossings+' 次　回退 '+retreats+' 次';
+  $('next').disabled = blockIndex===5 && trialIndex===11;
+  if (ok) $('fill').style.width = '100%';
+  const item = plan[blockIndex];
+  logs.push([id,blockIndex+1,item.stance,item.condition,trialIndex+1,trial.w,trial.push?'push':'pull',seconds,+ok,ok?+inside:'',crossings,retreats]);
+}
+svg.onpointerleave = () => {if (state!=='done') reset(trialIndex)};
+svg.onpointermove = e => {
+  if (state === 'done') return;
+  const {x,y} = new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  const z = (x-origin)*side, t = performance.now();
+  put('dot',x,y);
+  put('center',x,y);
+  if (state === 'ready') {
+    if (Math.hypot(z+2*scale,y-y0) <= 1.2*scale) {
+      if (hold===null) hold=setTimeout(() => {
+        state='go';
+        $('start').setAttribute('stroke','#68edb3');
+        $('hint').textContent='让白环套住直杆，沿杆移动并越过蓝色出口';
+        previous.t=performance.now();
+      },300);
+    } else {clearTimeout(hold);hold=null}
+    previous={z,y,t};
+    return;
+  }
+  const inside = h => Math.abs(h-y0) < trial.w*scale/2;
+  const at = d => {
+    const u=(d-previous.z)/(z-previous.z);
+    return {t:previous.t+u*(t-previous.t),y:previous.y+u*(y-previous.y)};
+  };
+  if (state==='go' && previous.z<0 && z>=0) {
+    const start = at(0);
+    if (!inside(start.y)) {
+      reset(trialIndex);
+      $('hint').textContent='入口越界，请回到橙色起始圈中心';
+      return;
+    }
+    state='running';
+    entry=start.t;
+    trace='M'+origin+' '+start.y;
+    deadline=setTimeout(()=>finish(30001,false),Math.max(0,30000-(t-entry)));
+  }
+  if (state==='running') {
+    const hit = previous.z<length && z>=length;
+    const pos = hit ? at(length) : {t,y};
+    const retreat = z < 0;
+    if (retreat && !behind) retreats++;
+    behind = retreat;
+    const bad = !retreat && !inside(pos.y);
+    if (bad && !outside) crossings++;
+    outside = bad;
+    $('dot').setAttribute('stroke',(retreat || bad)?'#ff765e':'white');
+    trace+=' L'+(hit?origin+side*length:x)+' '+pos.y;
+    $('trace').setAttribute('d',trace);
+    $('fill').style.width=Math.max(0,Math.min(100,z/length*100))+'%';
+    $('meter').textContent=((pos.t-entry)/1000).toFixed(2)+' 秒　碰杆 '+crossings+' 次';
+    if (hit) finish(pos.t-entry,!bad);
+  }
+  previous={z,y,t};
+};
+$('next').onclick=()=>trialIndex<11?reset(trialIndex+1):block(blockIndex+1);
+$('pid').onchange=setup;
+$('trial').onchange=()=>reset(+$('trial').value);
+$('redo').onclick=()=>reset(trialIndex);
+$('save').onclick=()=>{
+  const a=document.createElement('a');
+  const data='preview_id,block,stance,condition,trial,width_cm,direction,elapsed_s,completed,exit_inside,crossings,retreats\n';
+  a.href=URL.createObjectURL(new Blob([data+logs.map(row=>row.join(',')).join('\n')],{type:'text/csv'}));
+  a.download='mouse_preview.csv';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+setup();
+</script></html>
