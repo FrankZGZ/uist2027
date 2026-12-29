@@ -2,11 +2,12 @@
 import socket, time, datetime, ipaddress
 from pathlib import Path
 # Discovery only. A lease for a host conveys no electrode information.
-KNOWN_IPS=('172.20.10.4','192.168.1.2','192.168.1.6')
+# iPhone 个人热点固定为 172.20.10.0/28（主机 .2~.14），广播常被热点丢弃且重启后 DHCP 可能换 IP，因此全段单播探测
+KNOWN_IPS = tuple(f'172.20.10.{i}' for i in range(2, 16)) + ('192.168.1.2', '192.168.1.6', '192.168.4.1')
 def discover():
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         s.setsockopt(socket.SOL_SOCKET,socket.SO_BROADCAST,1)
-        for _ in range(24):
+        for _ in range(12):
             for host in ('255.255.255.255',)+KNOWN_IPS:
                 try: s.sendto(b'ETK?',(host,8888))
                 except OSError: pass

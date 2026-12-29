@@ -1,5 +1,5 @@
-"""Local operator UI. The Quest keeps authoritative logs. No third-party packages."""
-import base64, binascii, hashlib, hmac, ipaddress, json, os, re, secrets, socket
+"""Unified local operator UI: desktop eTactileKit threshold calibration + Quest 3 study console."""
+import atexit, base64, binascii, hashlib, hmac, ipaddress, json, os, re, secrets, socket
 import threading, time, webbrowser, zipfile, io, sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -10,12 +10,15 @@ DATA = ROOT / 'Sessions'
 sys.path.insert(0, str(ROOT.parent))
 sys.path.insert(0, str(ROOT))
 from kit_setup import PROTOCOL as SETUP, allow_setup, reference, save_draft
+from standalone_calib import Calibrator
 TOKEN = secrets.token_hex(24)
 PILOTS = ('pilot_dry_v2', 'pilot_dry_v3')
 SERVICE = 'ta-ring-setup-v1'
 PORT = 62997
 lock = threading.Lock()
 active = None
+BOARD = Calibrator()
+atexit.register(BOARD.shutdown)
 
 def check_command(state, cmd):
     if cmd == 'stop':
@@ -23,15 +26,23 @@ def check_command(state, cmd):
     protocol = state.get('protocol')
     if protocol == SETUP:
         return allow_setup(state,cmd)
+    if protocol == 'ring_wire_v1':
+        if re.fullmatch(
+            r'start-[1-9][0-9]{0,3}|go|auto|next|resume|zero|rom|length'
+            r'|connect|cal-on|cal-off|up|down|drop|t-low|t-high|p-low|p-high'
+            r'|pulse|rate-(10|[0-9])'
+            r'|apply-levels-[1-9][0-9]{0,2}-[1-9][0-9]{0,2}-[1-9][0-9]{0,2}-[1-9][0-9]{0,2}',
+            cmd,
+        ):
+            return
+        raise ValueError('Unsupported command for ring_wire_v1')
     if (state.get('dry') is not True or state.get('outputLocked') is not True or
             state.get('kit') is not False or state.get('output') != 0 or state.get('target') != 0):
         raise ValueError('Expected an output-locked headset with no kit')
     if protocol == 'pilot_dry_v3' and state.get('build') == '0.4.0':
         if cmd in ('start-9007', 'resume'):
             return
-    if protocol == 'ring_wire_v1' and re.fullmatch(r'start-[1-9][0-9]{0,3}|go|auto|next|resume|zero|rom|length',cmd):
-        return
-    raise ValueError('Unsupported build or command for this dry console')
+    raise ValueError('Unsupported build or command for this console')
 
 
 def mac(key, body):
@@ -159,8 +170,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply((ROOT/'index.html').read_bytes().replace(b'__TOKEN__',TOKEN.encode()),'text/html; charset=utf-8')
         if self.headers.get('X-Study')!=TOKEN: return self.send_error(403)
         if self.path=='/status':
+            BOARD.touch()
             with lock: view=active.view() if active else dict(online=False,message='Waiting to pair',state={})
             view['baseline']=reference()
+            view['board']=BOARD.snapshot()
             return self.reply(view)
         if self.path=='/export' and active and active.stem:
             if active.info.get("protocol") in PILOTS and len(active.final_files) != len(FILES):
@@ -174,15 +187,61 @@ class Handler(BaseHTTPRequestHandler):
                     z.writestr(p.name,p.read_bytes())
             return self.reply(out.getvalue(),'application/zip')
         self.send_error(404)
+    def _handle_board(self, body):
+        BOARD.touch()
+        p = self.path
+        if p == '/board/discover':
+            ip, info = BOARD.discover_board()
+            busy = ' · 正被头显占用' if str(info.get('busy', '0')) == '1' else ''
+            return self.reply({'host': ip, 'note': f"发现 {info.get('id','604FE0')} · {ip} · fw={info.get('fw','?')}{busy}", 'board': BOARD.snapshot()})
+        if p == '/board/connect':
+            BOARD.connect(str(body.get('host', '')).strip())
+            return self.reply({'note': '板子已连接（当前输出 0，点「开始输出脉冲」才会出电）。', 'board': BOARD.snapshot()})
+        if p == '/board/disconnect':
+            BOARD.disconnect()
+            return self.reply({'note': '已断电并释放板子，现在可以让头显连接。', 'board': BOARD.snapshot()})
+        if p == '/board/stop':
+            BOARD.stop_output(reset_level=True)
+            return self.reply({'note': '板子已急停归零。', 'board': BOARD.snapshot()})
+        if p == '/board/zero':
+            BOARD.stop_output(reset_level=True)
+            return self.reply({'note': '强度已归零。', 'board': BOARD.snapshot()})
+        if p == '/board/toggle':
+            BOARD.toggle()
+            return self.reply({'board': BOARD.snapshot()})
+        if p == '/board/step':
+            BOARD.step(body.get('delta', 0))
+            return self.reply({'board': BOARD.snapshot()})
+        if p == '/board/blink':
+            BOARD.set_blink(body.get('blink', True))
+            return self.reply({'board': BOARD.snapshot()})
+        if p == '/board/record':
+            slot = body.get('slot', '')
+            BOARD.record(slot)
+            note = f'已记录 {slot}' + ('（已自动断电归零）' if slot == 'd_high' else '')
+            return self.reply({'note': note, 'board': BOARD.snapshot()})
+        if p == '/board/save':
+            fname = BOARD.save(str(body.get('participant', 'P9007')))
+            return self.reply({'file': fname, 'note': f'已保存到 Calibration/{fname}', 'board': BOARD.snapshot()})
+        return self.send_error(404)
+
     def do_POST(self):
         global active
         if self.headers.get('Host')!=self.server.addr or self.headers.get('X-Study')!=TOKEN:
             return self.send_error(403)
         try:
             n=int(self.headers.get('Content-Length','0'))
-            if not 0<n<=512: raise ValueError('Bad request length')
-            data=json.loads(self.rfile.read(n))
+            if n<0 or n>1024: raise ValueError('Bad request length')
+            data=json.loads(self.rfile.read(n)) if n else {}
+            if self.path.startswith('/board/'):
+                return self._handle_board(data)
             cmd=data['cmd']
+            if cmd=='stop':
+                BOARD.stop_output(reset_level=True)
+            if cmd=='connect' or cmd.startswith('apply-levels-'):
+                if BOARD.connected:
+                    BOARD.disconnect()
+                    time.sleep(0.45)
             with lock:
                 if cmd=='pair':
                     ip=ipaddress.IPv4Address(data['ip'])
@@ -195,8 +254,9 @@ class Handler(BaseHTTPRequestHandler):
                     threading.Thread(target=active.run,daemon=True).start()
                 elif cmd=='disconnect' and active:
                     active.stop.set()
+                elif cmd=='stop':
+                    if active and active.connected: active.pending='stop'
                 elif not active or not active.connected: raise ValueError('Headset not connected')
-                elif cmd=='stop': active.pending='stop'
                 elif cmd=='save-settings':
                     if active.pending or time.monotonic()-active.last>1.5:
                         raise ValueError('Waiting for fresh setup status.')
@@ -211,7 +271,7 @@ class Handler(BaseHTTPRequestHandler):
                         raise ValueError('Phase changed, try again')
                     active.pending=f"{cmd}:{data['phase']}:{data['block']}"
             self.reply({'ok':True})
-        except (ValueError,KeyError,TypeError,AttributeError) as exc:
+        except (ValueError,KeyError,TypeError,AttributeError,RuntimeError) as exc:
             self.reply({'error':str(exc)},code=400)
 
 if __name__=='__main__':

@@ -84,6 +84,26 @@ public partial class ElbowStudySession
                 if (action=="rom") SetRom();
                 if (action=="length") SetArmLength(hand);
                 if (preview) continue;
+                if (action.StartsWith("apply-levels-"))
+                {
+                    var lv=action.Substring(13).Split('-');
+                    int cap=Mathf.Min(proto.hardCap,proto.calibrationMax);
+                    if (lv.Length==4 &&
+                        int.TryParse(lv[0],out int t0) && int.TryParse(lv[1],out int t1) &&
+                        int.TryParse(lv[2],out int p0) && int.TryParse(lv[3],out int p1) &&
+                        t0>0 && t0<t1 && t1<p0 && p0<p1 && p1<=cap)
+                    {
+                        proto.StopCalibration();
+                        proto.tactileLow=t0;
+                        proto.cueIntensity=t1;
+                        proto.minIntensity=p0;
+                        proto.maxIntensity=p1;
+                        panelMessage=$"Thresholds synced: T {t0}/{t1}, D {p0}/{p1}.";
+                        LogEvent($"thresholds synced {t0} {t1} {p0} {p1}");
+                        if (!proto.manager.IsConnected) proto.RequestReconnect();
+                    }
+                    continue;
+                }
                 if (action=="connect") { proto.StopCalibration(); proto.ClearBodyCalibration(); armLength=0; proto.RequestReconnect(); }
                 if (action=="cal-on" && !proto.Calibrating && proto.TrackingValid) proto.RequestCalibrationToggle();
                 if (action=="cal-off") proto.StopCalibration();

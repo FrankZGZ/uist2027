@@ -14,11 +14,52 @@ button,input,select{background:white;color:inherit;border:1px solid #c8d5d2;bord
 #setup .slots button{display:flex;justify-content:space-between}#setup .slots b{color:#07664d}
 #setup hr{border:0;border-top:1px solid #dce4e1;margin:16px 0}
 #setupAngle{display:inline-block;margin:0 0 18px;font-size:34px}
-[hidden]{display:none!important}@media(max-width:780px){#setup .setupgrid{grid-template-columns:1fr}}
+.warn{background:#fff4d6;color:#7a5200;border-color:#f0c659}
+#deskCal .dslots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+#deskCal .dslot{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #d7e2df;border-radius:10px;background:#fafcfb}
+#deskCal .dslot b{color:#086853;font-size:18px;font-variant-numeric:tabular-nums}
+#deskCal .dlevel{font-size:36px;font-weight:700;min-width:72px;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}@media(max-width:780px){#setup .setupgrid{grid-template-columns:1fr}#deskCal .dslots{grid-template-columns:1fr 1fr}}
 </style>
 <main>
-<header><div class=flex><h1>TA + Ring</h1><span class=badge id=appLabel>Pilot 40 · v0.4.0</span><span id="mode" class=badge>Not paired</span></div><button class=stop id=stop disabled>STOP (Esc)</button></header>
-<section class=row><div class=flex id=pair><label>Headset IP <input id=ip placeholder="192.168.1.20" autocomplete=off></label><button id=join class=primary>Connect</button></div><div class=flex><span id=led>Waiting to pair</span><button id=leave hidden>Disconnect</button></div></section>
+<header><div class=flex><h1>TA + Ring · 统一控制台</h1><span class=badge id=appLabel>Study console</span><span id="mode" class=badge>Not paired</span></div><button class=stop id=stop>STOP 急停 (Esc)</button></header>
+<section class=row><div class=flex id=pair><label>Headset IP <input id=ip placeholder="172.20.10.3" autocomplete=off></label><button id=join class=primary>Connect Quest</button></div><div class=flex><span id=led>Waiting to pair</span><button id=leave hidden>Disconnect</button></div></section>
+<section id=deskCal>
+  <div class=row style="margin-bottom:10px">
+    <div class=flex><h2 style="margin:0">Step 1 · 板子阈值校准（免 VR 头显）</h2><span id=bBadge class=badge>板子未连接</span></div>
+    <div class=flex>
+      <label>板子 IP <input id=bHost placeholder="172.20.10.4" style="width:132px" autocomplete=off></label>
+      <button id=bDiscover>自动搜索</button>
+      <button id=bConnect class=primary>连接板子</button>
+      <button id=bDisconnect hidden>断开并释放给头显</button>
+    </div>
+  </div>
+  <div class=row>
+    <div class=flex>
+      <span class=dlevel id=bLevel>0</span>
+      <button id=bDown disabled>− 5</button>
+      <button id=bUp disabled>+ 5</button>
+      <button id=bZero disabled>归零</button>
+      <label class=sub><input type=checkbox id=bBlink checked> 0.5s 脉冲闪烁</label>
+      <button id=bToggle class=primary disabled>开始输出脉冲</button>
+    </div>
+    <small id=bStat>固件 — · 实时输出 0</small>
+  </div>
+  <div class=dslots>
+    <div class=dslot><div><span>T low</span><br><small>刚有触觉</small></div><div class=flex><b id=bv_t_low>—</b><button data-bslot=t_low disabled>记</button></div></div>
+    <div class=dslot><div><span>T high</span><br><small>清晰触觉</small></div><div class=flex><b id=bv_t_high>—</b><button data-bslot=t_high disabled>记</button></div></div>
+    <div class=dslot><div><span>D low</span><br><small>刚开始不适</small></div><div class=flex><b id=bv_d_low>—</b><button data-bslot=d_low disabled>记</button></div></div>
+    <div class=dslot><div><span>D high</span><br><small>可耐受上限</small></div><div class=flex><b id=bv_d_high>—</b><button data-bslot=d_high disabled>记</button></div></div>
+  </div>
+  <div class=row>
+    <div class=flex>
+      <button id=bSave disabled>保存阈值到本地</button>
+      <button id=bSync class=primary disabled>一键同步 4 个阈值到头显</button>
+      <span id=bMsg class=sub style="color:#086853"></span>
+    </div>
+    <small>测完后可直接点「一键同步」（会自动释放板子给头显）</small>
+  </div>
+</section>
 <div id=message role=alert></div><div id=sent hidden style="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9;background:#086853;color:white;font-size:18px;border-radius:12px;padding:10px 22px"></div>
 <div id=setup hidden>
  <section class=row><div><h2>Movement baseline</h2><p id=baseName></p><small id=baseDetail></small></div><span class="badge ok" id=baseMark></span></section>
@@ -66,7 +107,7 @@ button,input,select{background:white;color:inherit;border:1px solid #c8d5d2;bord
 <p id=quality class=badge hidden></p><p id=schedule class=sub></p><p id=help>Put the computer and headset on the same trusted Wi-Fi. Start the app and enter the IP it shows.</p>
 <div id=begin class=flex hidden><label id=participantField>Participant <input id=participant type=number min=1 max=9999 required placeholder="1–9999"></label><button id=start class=primary disabled>Start</button></div>
 <div id=cal hidden><div class=flex><button data-act=zero>Set straight</button><button data-act=rom>Set max flexion</button><button data-act=length>Set arm length</button></div><div id=measures class=sub></div>
-<div id=live hidden><hr><div class=flex><button data-act=connect>Reconnect kit + re-measure arm</button><button id=toggle>Calibrate</button></div><div id=adjust hidden><div id=levels></div><div class=flex><button data-act=down>−</button><button data-act=up>＋</button><button data-act=drop>Drop to 0</button></div>
+<div id=live hidden><hr><div class=flex><button id=syncInCal class=primary disabled>一键同步上方 4 个阈值到头显</button><button data-act=connect>Reconnect kit + re-measure arm</button><button id=toggle>Calibrate in VR</button></div><div id=adjust hidden><div id=levels></div><div class=flex><button data-act=down>−</button><button data-act=up>＋</button><button data-act=drop>Drop to 0</button></div>
 <div class=flex><button data-act=t-low>T low</button><button data-act=t-high>T high</button><button data-act=p-low>D low</button><button data-act=p-high>D high</button></div></div></div></div>
 <div id=drift hidden><button data-act=pulse>Reference pulse</button> <select id=rating></select><button id=rate>Record</button></div>
 <hr><div class=flex><button id=gobtn data-act=go class=primary hidden>Start path (Space)</button><button id=autobtn data-act=auto hidden></button><button id=next data-act=next class=primary disabled>Continue</button><button id=resume data-act=resume hidden>Resume</button><output id=step></output></div>
@@ -79,8 +120,60 @@ button,input,select{background:white;color:inherit;border:1px solid #c8d5d2;bord
 </main>
 <script>
 const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v,show=(id,v)=>$(id).hidden=!v;
-let state={},points=[],prev='',file='',busyUntil=0;
-const header={'X-Study':'__TOKEN__'},ctx=$('plot').getContext('2d');
+let state={},board={},points=[],prev='',file='',busyUntil=0;
+const header={'X-Study':'__TOKEN__','Content-Type':'application/json'},ctx=$('plot').getContext('2d');
+function slotsReady(b){const sl=b&&b.slots;return !!(sl&&sl.t_low>0&&sl.t_low<sl.t_high&&sl.t_high<sl.d_low&&sl.d_low<sl.d_high)}
+async function boardApi(path,body){
+ put('message','');
+ try{
+  const r=await fetch(path,{method:'POST',headers:header,body:JSON.stringify(body||{})});
+  const d=await r.json();
+  if(!r.ok)throw Error(d.error||'板子请求失败');
+  if(d.note)put('bMsg',d.note);
+  if(d.host)$('bHost').value=d.host;
+  if(d.board)renderBoard(d.board);
+  return d;
+ }catch(e){put('message',e.message);return null}
+}
+function renderBoard(b){
+ if(!b)return; board=b;
+ const on=!!b.connected, live=!!b.active;
+ put('bBadge',on?(live?'正在输出脉冲':'已连接 · 输出关闭'):'板子未连接');
+ $('bBadge').className='badge '+(live?'danger':on?'ok':'');
+ if(b.host&&!$('bHost').value)$('bHost').value=b.host;
+ show('bConnect',!on);show('bDisconnect',on);
+ $('bToggle').disabled=!on;put('bToggle',live?'停止输出':'开始输出脉冲');$('bToggle').className=live?'warn':'primary';
+ $('bUp').disabled=!on;$('bDown').disabled=!on;$('bZero').disabled=!on;
+ $('bBlink').checked=!!b.blink;
+ put('bLevel',b.level||0);
+ put('bStat','固件 '+(b.fw||'—')+' · 实时输出 '+(b.output||0));
+ document.querySelectorAll('[data-bslot]').forEach(el=>el.disabled=!on);
+ for(const k of ['t_low','t_high','d_low','d_high'])put('bv_'+k,b.slots&&b.slots[k]>0?b.slots[k]:'—');
+ const ok4=slotsReady(b);
+ $('bSave').disabled=!ok4;
+ const canSync=ok4&&state.protocol==='ring_wire_v1'&&state.phase==='Calibration'&&!state.dry&&!state.paused;
+ $('bSync').disabled=!canSync;
+ if($('syncInCal'))$('syncInCal').disabled=!canSync;
+ if(b.error)put('message',b.error);
+}
+$('bDiscover').onclick=()=>boardApi('/board/discover');
+$('bConnect').onclick=()=>boardApi('/board/connect',{host:$('bHost').value.trim()});
+$('bDisconnect').onclick=()=>boardApi('/board/disconnect');
+$('bToggle').onclick=()=>boardApi('/board/toggle');
+$('bUp').onclick=()=>boardApi('/board/step',{delta:5});
+$('bDown').onclick=()=>boardApi('/board/step',{delta:-5});
+$('bZero').onclick=()=>boardApi('/board/zero');
+$('bBlink').onchange=()=>boardApi('/board/blink',{blink:$('bBlink').checked});
+document.querySelectorAll('[data-bslot]').forEach(el=>el.onclick=()=>boardApi('/board/record',{slot:el.dataset.bslot}));
+$('bSave').onclick=()=>boardApi('/board/save',{participant:state.participant||('P'+($('participant').value||'9007'))});
+async function syncThresholds(){
+ if(!slotsReady(board))return;
+ const sl=board.slots;
+ await send(`apply-levels-${sl.t_low}-${sl.t_high}-${sl.d_low}-${sl.d_high}`);
+ put('bMsg',`已同步阈值到头显：T ${sl.t_low}/${sl.t_high} · D ${sl.d_low}/${sl.d_high}`);
+}
+$('bSync').onclick=syncThresholds;
+$('syncInCal').onclick=syncThresholds;
 for(let i=0;i<=10;i++)$('rating').add(new Option('NRS '+i,i))
 const orders=[['Baseline','Tactile','Discomfort'],['Baseline','Discomfort','Tactile'],['Tactile','Baseline','Discomfort'],['Tactile','Discomfort','Baseline'],['Discomfort','Baseline','Tactile'],['Discomfort','Tactile','Baseline']];
 function design(n,current){const wall=Math.floor((n-1)/6)%2===0,stances=wall?['Wall','Free']:['Free','Wall'];let k=0;
@@ -156,13 +249,14 @@ function renderSetup(v,s,on){
 }
 
 function render(v){
+if(v.board)renderBoard(v.board);
 let s=state=v.state||{},on=v.online&&!!s.phase,pilot=isPilot(s);
 const setup=s.protocol==='kit_setup_v1';
 show('setup',setup);show('studyView',!setup);
 if(setup){renderSetup(v,s,on);return}
-put('appLabel',pilot?'Baseline 40 · v0.4.0':'Study console');
-const compatible=locked(s)&&(pilot?s.protocol==='pilot_dry_v3'&&s.build==='0.4.0':s.protocol==='ring_wire_v1'), run=on&&!s.paused&&compatible;
-show('oldKeys',on&&!pilot&&compatible);show('pilotKeys',!on||pilot);
+put('appLabel',pilot?'Baseline 40 · v0.4.0':on&&!s.dry?'Live Study · Device Mode':'Study console');
+const compatible=pilot?(locked(s)&&s.protocol==='pilot_dry_v3'&&s.build==='0.4.0'):s.protocol==='ring_wire_v1', run=on&&!s.paused&&compatible;
+show('oldKeys',on&&!pilot&&compatible);show('pilotKeys',pilot);
 put('designTitle',pilot?'TA + Ring · 40 paths · Output locked':'Conditions: 2 stances × 3 feedback = 6 blocks');
 put('designNote',pilot?'8 practice + 32 baseline · 4 pushes + 4 pulls per set':'each block: 25 cm straight · 4 cm clearance · 6 pushes + 6 pulls · 72 total');
 show('quality',pilot&&on&&s.phase!=='Done');
@@ -175,13 +269,14 @@ if(pilot&&on){
 {const started=on&&s.phase!=='Idle',path=on&&['Practice','Task'].includes(s.phase);
  show('sStat',started);show('sDesign',on&&!started);show('scope',path);show('sLogs',started);
  $('mainGrid').style.gridTemplateColumns=path?'':'1fr'}
-show('pair',!v.online);show('leave',v.online);put('led',v.message);put('mode',on?(compatible?'Dry run (no output)':'Read only'):'Not paired');$('mode').className='badge '+(on?(compatible?'ok':'danger'):'');
-$('stop').disabled=!on;
+show('pair',!v.online);show('leave',v.online);put('led',v.message);put('mode',on?(compatible?(s.dry?'Dry run (no output)':'Live · Device Mode'):'Read only'):'Not paired');$('mode').className='badge '+(on?(compatible?'ok':'danger'):'');
+$('stop').disabled=!on&&!board.connected;
 show('begin',on&&s.phase==='Idle');
 show('participantField',!pilot);
 put('start',pilot?'Start · P'+pilotParticipant:'Start');
 $('start').disabled=!run||s.phase!=='Idle'||!/^[1-9][0-9]{0,3}$/.test(startId());
-show('cal',run&&!pilot&&s.phase==='Calibration');show('live',false);show('adjust',s.calibration);show('drift',run&&s.phase==='DriftCheck'&&!s.dry);
+show('cal',run&&!pilot&&s.phase==='Calibration');show('live',run&&!pilot&&s.phase==='Calibration'&&!s.dry);show('adjust',s.calibration);show('drift',run&&s.phase==='DriftCheck'&&!s.dry);
+if(v.board)renderBoard(v.board);
 show('resume',on&&compatible&&s.paused);const inPath=run&&['Practice','Task'].includes(s.phase);show('gobtn',inPath&&!pilot);show('autobtn',inPath&&!pilot);put('autobtn',s.manual?'Manual start: ON (A to switch to auto)':'Auto start: ON (A to switch to manual)');$('next').disabled=!run||!['Calibration','StanceIntro','Announce','WarmUp','DriftCheck','Rest','StanceBreak'].includes(s.phase);
 if(pilot) $('next').disabled=true;
 put('next','Continue');
@@ -205,7 +300,7 @@ if(on&&compatible&&pilot&&s.phase==='Idle'&&(!s.controllerValid||!s.tracking))
  put('help','Select Start, then put on the headset and wake the right controller. Press right A only when tracking is ready.');
 if(on&&!compatible) put('help','Start blocked. Use the matching output-locked headset build. Old pilot sessions are read-only.');
 put('measures',on?'Straight '+(s.zeroSet?'✓':'—')+' · Flexion '+(s.romSet?'✓':'—')+' · Arm length '+s.length.toFixed(2)+' m':'');
-show('kitbar',on&&!s.dry);if(on&&!s.dry){put('kitbar',!s.kit?'Kit disconnected · read only':s.calibration?'CALIBRATING: level '+s.level+' · read only (T '+s.t0+' / '+s.t1+'   D '+s.p0+' / '+s.p1+')':'Connected · '+s.mode+' · commanded '+s.output+(s.phase==='Calibration'?' · read only':'')+'   (T '+s.t0+' / '+s.t1+'   D '+s.p0+' / '+s.p1+')');$('kitbar').style.background=!s.kit?'#ffdfd7':s.calibration?'#ffe9b0':'#d6f5e7'}
+show('kitbar',on&&!s.dry);if(on&&!s.dry){put('kitbar',!s.kit?'Kit disconnected (点上方一键同步或 Reconnect kit 连接板子)':s.calibration?'CALIBRATING IN VR: level '+s.level+'   (T '+s.t0+' / '+s.t1+'   D '+s.p0+' / '+s.p1+')':'Kit Connected · '+s.mode+' · commanded '+s.output+'   (T '+s.t0+' / '+s.t1+'   D '+s.p0+' / '+s.p1+')');$('kitbar').style.background=!s.kit?'#ffdfd7':s.calibration?'#ffe9b0':'#d6f5e7'}
 put('toggle',s.calibration?'End calibration':'Calibrate');put('levels','Level '+s.level+'　T '+s.t0+' / '+s.t1+'　D '+s.p0+' / '+s.p1);
 put('step',inPath?[s.step,s.direction,s.manual?'Manual':'Auto-advance'].join(' '):'');put('tracking',on?(s.tracking?'Tracking OK':'Not tracked')+' · '+(s.dry?'Output locked':s.mode+' · '+s.output):'Waiting for headset');
  if(pilot&&inPath&&compatible)put('tracking',(s.tracking?'Tracking OK':'Check tracking')+' · Output locked · '+(s.phase==='Practice'?'Practice':s.shadowZone?'Simulated ramp '+Math.round(100*s.shadowRamp)+'%':'Simulated limit off'));
@@ -228,10 +323,11 @@ if(final){
 let flashTimer;function flash(text){put('sent',text);show('sent',true);clearTimeout(flashTimer);flashTimer=setTimeout(()=>show('sent',false),1500)}
 async function send(cmd,opts={}){
 if(location.protocol==='file:'){if(cmd==='stop'||cmd==='resume')demo.paused=cmd==='stop';return}if(!['stop','cal-off','release','drop'].includes(cmd)&&Date.now()<busyUntil)return;busyUntil=Date.now()+360;put('message','');try{let r=await fetch('/control',{method:'POST',headers:header,body:JSON.stringify({cmd,phase:state.phase,block:state.block,...opts})}),v=await r.json();if(!r.ok)throw Error(v.error);flash(v.saved?'Saved '+v.saved:'Sent: '+cmd)}catch(e){put('message',e.message)}}
-$('join').onclick=()=>send('pair',{ip:$('ip').value.trim()});$('leave').onclick=()=>send('disconnect');$('start').onclick=()=>send('start-'+startId());$('stop').onclick=()=>send('stop');
+$('join').onclick=()=>send('pair',{ip:$('ip').value.trim()});$('leave').onclick=()=>send('disconnect');$('start').onclick=()=>send('start-'+startId());$('stop').onclick=()=>{boardApi('/board/stop');if(state.phase)send('stop')};
 const press=el=>{if(el&&!el.disabled&&el.offsetParent!==null){el.click();return true}return false},act=a=>press(document.querySelector('[data-act="'+a+'"]'));
 document.onkeydown=e=>{
- if(e.code==='Escape'){e.preventDefault();document.activeElement.blur();send('stop');return}
+ if(e.code==='Escape'){e.preventDefault();document.activeElement.blur();boardApi('/board/stop');if(state.phase)send('stop');return}
+ if(document.activeElement.id==='bHost')return;
  if(state.protocol==='kit_setup_v1')return;
  if(e.ctrlKey||e.metaKey||e.altKey||e.key==='Tab')return;
  const id=document.activeElement.id;
